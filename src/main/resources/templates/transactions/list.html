@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Danh sách giao dịch nhà đất</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div class="container">
+        <!-- Success Alert Notification -->
+        <div th:if="${message}" class="alert-banner" id="successAlert">
+            <span th:text="${message}">Thông báo thành công!</span>
+            <button class="alert-close" onclick="document.getElementById('successAlert').style.display='none'">&times;</button>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <h2>Danh sách giao dịch nhà đất</h2>
+                <a th:href="@{/transactions/new}" class="btn btn-success">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16" style="margin-right: 4px;">
+                        <path d="M8 4a.5.5 0 0 1 .5.5v3h3a.5.5 0 0 1 0 1h-3v3a.5.5 0 0 1-1 0v-3h-3a.5.5 0 0 1 0-1h3v-3A.5.5 0 0 1 8 4z"/>
+                    </svg>
+                    Thêm mới
+                </a>
+            </div>
+            
+            <div class="card-body">
+                <!-- Search Form -->
+                <form th:action="@{/transactions}" method="get" class="search-form">
+                    <div class="search-group">
+                        <label for="serviceTypeSearch">Chọn loại bất động sản</label>
+                        <select name="serviceType" id="serviceTypeSearch">
+                            <option value="">Chọn loại bất động sản</option>
+                            <option th:each="type : ${serviceTypes}"
+                                    th:value="${type}"
+                                    th:text="${type.name() == 'DAT' ? 'Đất' : 'Nhà đất'}"
+                                    th:selected="${type == selectedServiceType}">
+                            </option>
+                        </select>
+                    </div>
+                    
+                    <div class="search-group">
+                        <label for="customerNameSearch">Tên khách hàng</label>
+                        <input type="text" name="customerName" id="customerNameSearch" 
+                               th:value="${customerName}" placeholder="Tên khách hàng">
+                    </div>
+                    
+                    <div>
+                        <button type="submit" class="btn btn-primary btn-search">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" viewBox="0 0 16 16" style="margin-right: 4px;">
+                                <path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001c.03.04.062.078.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1.007 1.007 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0z"/>
+                            </svg>
+                            Tìm kiếm
+                        </button>
+                    </div>
+                </form>
+                
+                <!-- Table View -->
+                <div class="table-container">
+                    <table th:if="${not #lists.isEmpty(transactions)}">
+                        <thead>
+                            <tr>
+                                <th>Mã giao dịch</th>
+                                <th>Tên khách hàng</th>
+                                <th>Ngày giao dịch</th>
+                                <th>Loại dịch vụ</th>
+                                <th>Đơn giá(VND/m2)</th>
+                                <th>Diện tích(m2)</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="t : ${transactions}">
+                                <td th:text="${t.transactionCode}" style="font-weight: 600; color: #1e3a8a;">MGD-0001</td>
+                                <td th:text="${t.customer.name}">Nguyễn Văn A</td>
+                                <td th:text="${#temporals.format(t.transactionDate, 'dd/MM/yyyy')}">12/12/2020</td>
+                                <td>
+                                    <span th:class="${t.serviceType.name() == 'DAT' ? 'badge badge-dat' : 'badge badge-nhadat'}"
+                                          th:text="${t.serviceType.name() == 'DAT' ? 'Đất' : 'Nhà đất'}">
+                                        Nhà đất
+                                    </span>
+                                </td>
+                                <td th:text="${#numbers.formatDecimal(t.price, 0, 'POINT', 0, 'POINT')}">2.000.000</td>
+                                <td th:text="${#numbers.formatDecimal(t.area, 0, 'POINT', 0, 'POINT')}">100</td>
+                                <td>
+                                    <a class="action-link" th:href="@{/transactions/detail/{id}(id=${t.id})}">Chi tiết</a>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    
+                    <!-- Empty State -->
+                    <div th:if="${#lists.isEmpty(transactions)}" class="empty-state">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-inbox" viewBox="0 0 16 16">
+                            <path d="M4.98 4a.5.5 0 0 0-.39.188L1.54 8H6a.5.5 0 0 1 .5.5 1.5 1.5 0 1 0 3 0A.5.5 0 0 1 10 8h4.46l-3.05-3.812A.5.5 0 0 0 11.02 4H4.98zm9.917 5H10.5a2.5 2.5 0 0 1-5 0H1.103l1.43 2.86A.5.5 0 0 0 2.98 12h10.04a.5.5 0 0 0 .448-.28L14.897 9zM14 8A1 1 0 0 0 1 8V3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v5z"/>
+                        </svg>
+                        <p>Không tìm thấy giao dịch nào phù hợp.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+</body>
+</html>

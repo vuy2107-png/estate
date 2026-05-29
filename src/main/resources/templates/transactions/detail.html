@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chi tiết giao dịch</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div class="container">
+        <div class="detail-container">
+            <h2 class="detail-title">Chi tiết giao dịch</h2>
+            
+            <div>
+                <!-- Mã giao dịch -->
+                <div class="detail-row">
+                    <span class="detail-label">Mã giao dịch</span>
+                    <span class="detail-value" th:text="${transaction.transactionCode}" style="font-weight: 600; color: #1e3a8a;">MGD-0001</span>
+                </div>
+                
+                <!-- Loại dịch vụ / Loại bất động sản -->
+                <div class="detail-row">
+                    <span class="detail-label">Loại bất động sản</span>
+                    <span class="detail-value" th:text="${transaction.serviceType.name() == 'DAT' ? 'Đất' : 'Nhà đất'}">Nhà đất</span>
+                </div>
+                
+                <!-- Ngày giao dịch -->
+                <div class="detail-row">
+                    <span class="detail-label">Ngày giao dịch</span>
+                    <span class="detail-value" th:text="${#temporals.format(transaction.transactionDate, 'dd/MM/yyyy')}">12/12/2020</span>
+                </div>
+                
+                <!-- Đơn giá -->
+                <div class="detail-row">
+                    <span class="detail-label">Đơn giá (VND)</span>
+                    <span class="detail-value" th:text="${#numbers.formatDecimal(transaction.price, 0, 'POINT', 0, 'POINT')}">2.000.000</span>
+                </div>
+                
+                <!-- Diện tích -->
+                <div class="detail-row">
+                    <span class="detail-label">Diện tích (m2)</span>
+                    <span class="detail-value" th:text="${#numbers.formatDecimal(transaction.area, 0, 'POINT', 0, 'POINT')}">100</span>
+                </div>
+                
+                <!-- Tên khách hàng -->
+                <div class="detail-row">
+                    <span class="detail-label">Tên khách hàng</span>
+                    <span class="detail-value" th:text="${transaction.customer.name}">Nguyễn Văn A</span>
+                </div>
+                
+                <!-- Số điện thoại -->
+                <div class="detail-row">
+                    <span class="detail-label">Số điện thoại</span>
+                    <span class="detail-value" th:text="${transaction.customer.phone}">0905973155</span>
+                </div>
+                
+                <!-- Email -->
+                <div class="detail-row">
+                    <span class="detail-label">Email</span>
+                    <span class="detail-value" th:text="${transaction.customer.email}">nguyenvana@gmail.com</span>
+                </div>
+            </div>
+            
+            <!-- Hidden delete form -->
+            <form id="deleteForm" th:action="@{/transactions/delete/{id}(id=${transaction.id})}" method="post" style="display: none;"></form>
+            
+            <!-- Buttons -->
+            <div class="buttons-row">
+                <button type="button" class="btn btn-warning-custom" onclick="confirmDelete()">Xóa</button>
+                <a th:href="@{/transactions}" class="btn btn-blue-custom">Quay lại</a>
+            </div>
+        </div>
+    </div>
+
+    <script th:src="@{/js/transaction.js}"></script>
+</body>
+</html>

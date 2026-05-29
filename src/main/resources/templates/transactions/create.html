@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thêm mới giao dịch</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div class="container">
+        <div class="form-centered-container">
+            <h2 class="form-title">Thêm mới giao dịch</h2>
+            
+            <form th:action="@{/transactions/new}" th:object="${transaction}" method="post">
+                <!-- Transaction Code -->
+                <div class="form-row">
+                    <label for="transactionCode">Mã giao dịch</label>
+                    <div class="form-input-container">
+                        <input type="text" id="transactionCode" th:field="*{transactionCode}" 
+                               placeholder="Ví dụ: MGD-0001"
+                               th:classappend="${#fields.hasErrors('transactionCode')} ? 'is-invalid' : ''">
+                        <div class="invalid-feedback" th:if="${#fields.hasErrors('transactionCode')}" 
+                             th:errors="*{transactionCode}">Lỗi mã giao dịch</div>
+                    </div>
+                </div>
+                
+                <!-- Customer Select -->
+                <div class="form-row">
+                    <label for="customer">Tên khách hàng</label>
+                    <div class="form-input-container">
+                        <select id="customer" th:field="*{customer}"
+                                th:classappend="${#fields.hasErrors('customer')} ? 'is-invalid' : ''">
+                            <option value="">Chọn khách hàng</option>
+                            <option th:each="c : ${customers}" 
+                                    th:value="${c.id}" 
+                                    th:text="${c.name}"></option>
+                        </select>
+                        <div class="invalid-feedback" th:if="${#fields.hasErrors('customer')}" 
+                             th:errors="*{customer}">Lỗi chọn khách hàng</div>
+                    </div>
+                </div>
+                
+                <!-- Service Type (Radio Buttons) -->
+                <div class="form-row">
+                    <label>Loại bất động sản</label>
+                    <div class="form-input-container">
+                        <div class="radio-group">
+                            <label class="radio-option">
+                                <input type="radio" th:field="*{serviceType}" value="DAT"
+                                       th:classappend="${#fields.hasErrors('serviceType')} ? 'is-invalid' : ''">
+                                Đất
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" th:field="*{serviceType}" value="NHA_VA_DAT"
+                                       th:classappend="${#fields.hasErrors('serviceType')} ? 'is-invalid' : ''">
+                                Nhà đất
+                            </label>
+                        </div>
+                        <div class="invalid-feedback" th:if="${#fields.hasErrors('serviceType')}" 
+                             th:errors="*{serviceType}">Lỗi loại bất động sản</div>
+                    </div>
+                </div>
+                
+                <!-- Transaction Date -->
+                <div class="form-row">
+                    <label for="transactionDate">Ngày giao dịch</label>
+                    <div class="form-input-container">
+                        <input type="date" id="transactionDate" th:field="*{transactionDate}"
+                               th:classappend="${#fields.hasErrors('transactionDate')} ? 'is-invalid' : ''">
+                        <div class="invalid-feedback" th:if="${#fields.hasErrors('transactionDate')}" 
+                             th:errors="*{transactionDate}">Lỗi ngày giao dịch</div>
+                    </div>
+                </div>
+                
+                <!-- Price -->
+                <div class="form-row">
+                    <label for="price">Đơn giá (VND)</label>
+                    <div class="form-input-container">
+                        <input type="number" id="price" th:field="*{price}" placeholder="Ví dụ: 2000000" step="any"
+                               th:classappend="${#fields.hasErrors('price')} ? 'is-invalid' : ''">
+                        <div class="invalid-feedback" th:if="${#fields.hasErrors('price')}" 
+                             th:errors="*{price}">Lỗi đơn giá</div>
+                    </div>
+                </div>
+                
+                <!-- Area -->
+                <div class="form-row">
+                    <label for="area">Diện tích (m2)</label>
+                    <div class="form-input-container">
+                        <input type="number" id="area" th:field="*{area}" placeholder="Ví dụ: 100" step="any"
+                               th:classappend="${#fields.hasErrors('area')} ? 'is-invalid' : ''">
+                        <div class="invalid-feedback" th:if="${#fields.hasErrors('area')}" 
+                             th:errors="*{area}">Lỗi diện tích</div>
+                    </div>
+                </div>
+                
+                <!-- Action Buttons -->
+                <div class="form-buttons-row">
+                    <button type="submit" class="btn btn-primary btn-centered">Lưu</button>
+                    <a th:href="@{/transactions}" class="btn btn-secondary btn-centered">Hủy</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+</html>
